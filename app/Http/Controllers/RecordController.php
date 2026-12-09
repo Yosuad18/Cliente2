@@ -20,7 +20,7 @@ class RecordController extends Controller
         $url = env('URL_SERVER_API');
         $record = $this->fetchDataFromApi($url . '/v1/record');
 
-        return view('record.index', compact('record'));
+        return view('record.index', compact('records'));
     }
 
     public function create()
@@ -42,7 +42,7 @@ class RecordController extends Controller
         Http::post(rtrim($url, '/') . '/v1/record', $request->only([
             'ganadas',
             'perdidas',
-            'record_id',
+            'figther_id',
         ]))->throw();
 
         return redirect()->route('record.index')->with('success', 'record creada correctamente.');
@@ -53,7 +53,7 @@ class RecordController extends Controller
         $url = env('URL_SERVER_API');
         $record = $this->fetchDataFromApi($url . '/v1/record/' . $id);
 
-        return view('record.show', compact('record'));
+        return view('record.show', compact('records'));
     }
 
     public function edit($id)
